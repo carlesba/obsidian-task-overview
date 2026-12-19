@@ -141,6 +141,10 @@ interface TasksPluginRegistry {
 	plugins?: Record<string, { apiV1?: TasksPluginApiV1 } | undefined>;
 }
 
+export function isMarked(statusChar: string): boolean {
+	return statusChar !== TODO_STATUS_CHAR;
+}
+
 export function toggleStatusChar(statusChar: string, read: StatusReader = readStatus): string {
 	return isClosedStatus(read(statusChar)) ? TODO_STATUS_CHAR : DONE_STATUS_CHAR;
 }

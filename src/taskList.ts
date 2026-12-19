@@ -1,6 +1,6 @@
 import { App, Component, MarkdownRenderer, TFile } from "obsidian";
 import type { StatusReader } from "./statuses";
-import { Task, TaskHeading, buildTaskRows, isClosedStatus, toggleTask } from "./tasks";
+import { Task, TaskHeading, buildTaskRows, isMarked, toggleTask } from "./tasks";
 
 export interface TaskListProps {
 	app: App;
@@ -34,12 +34,14 @@ function renderTaskRow(props: TaskListProps, task: Task): void {
 	const row = props.container.createDiv({ cls: "task-overview-item" });
 	row.addClass(`is-${task.status}`);
 	row.style.setProperty("--task-depth", String(task.depth));
+	row.dataset.task = task.statusChar;
 
 	const checkbox = row.createEl("input", {
 		cls: "task-overview-item-checkbox",
 		type: "checkbox",
 	});
-	checkbox.checked = isClosedStatus(task.status);
+	checkbox.dataset.task = task.statusChar;
+	checkbox.checked = isMarked(task.statusChar);
 	checkbox.addEventListener("click", (event) => {
 		event.stopPropagation();
 		void toggleTask(props.app, props.file, task, props.readStatus, props.followsTasksCycle).then(() => props.onTaskToggled());

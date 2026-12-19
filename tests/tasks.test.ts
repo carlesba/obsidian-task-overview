@@ -2,6 +2,7 @@ import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
 	countByState,
+	isMarked,
 	isTaskLineRewrite,
 	matchesFilter,
 	readStatus,
@@ -76,6 +77,11 @@ test("countByState counts what each filter shows", () => {
 
 test("countByState reports zeroes for an empty note", () => {
 	assert.deepEqual(countByState([]), { open: 0, closed: 0, all: 0 });
+});
+
+test("isMarked ticks every box that holds a mark, as Obsidian does", () => {
+	assert.equal(isMarked(" "), false);
+	for (const mark of ["x", "X", "-", "/", "!", "?"]) assert.equal(isMarked(mark), true);
 });
 
 test("toggleStatusChar returns a closed task to todo and marks any other done", () => {
