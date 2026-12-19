@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-task-overview",
-	"version": "2.0.0",
+	"version": "2.0.1",
 	"description": "Sidebar panels that list the tasks of the note in focus, of today's or this week's note, or of notes you pick, filtered by open or completed.",
 	"main": "main.js",
 	"private": true,
